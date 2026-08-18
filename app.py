@@ -230,6 +230,7 @@ def _cleanup_old_jobs():
     threading.Timer(1800, _cleanup_old_jobs).start()
 
 
+threading.Timer(1800, _cleanup_old_jobs).start()
+
 if __name__ == "__main__":
-    threading.Timer(1800, _cleanup_old_jobs).start()
-    app.run(debug=True, port=5000)
+    app.run(debug=True, port=int(os.environ.get("PORT", 5000)))

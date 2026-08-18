@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: playlist-web
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: 10000
