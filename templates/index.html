@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playlist Downloader</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-col">
+        <h1>Playlist Downloader</h1>
+        <p class="subtitle">Baixe playlists e músicas do YouTube</p>
+      </div>
+      <div class="watermark">made by @chryssixx</div>
+    </header>
+
+    {% if not ffmpeg_ok %}
+    <div class="banner-warning">⚠ FFmpeg não encontrado no servidor — instale com: <code>winget install ffmpeg</code> (Windows) ou <code>apt install ffmpeg</code> (Linux)</div>
+    {% endif %}
+
+    <div class="separator"></div>
+
+    <div class="url-row">
+      <input id="url-input" type="text" placeholder="🔗  Cole aqui a URL da playlist ou vídeo do YouTube...">
+      <button id="btn-load" class="btn">Carregar</button>
+    </div>
+
+    <div class="table-wrap">
+      <table id="items-table">
+        <thead>
+          <tr>
+            <th class="col-check"></th>
+            <th class="col-num">#</th>
+            <th>Título</th>
+            <th>Canal</th>
+            <th class="col-duration">Duração</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody id="items-body"></tbody>
+      </table>
+      <div id="empty-state" class="empty-state">Nenhuma playlist carregada</div>
+    </div>
+
+    <div class="sel-row">
+      <span id="sel-label" class="dim">Nenhuma playlist carregada</span>
+      <div class="sel-actions">
+        <button id="btn-all" class="btn ghost">Selecionar todos</button>
+        <button id="btn-none" class="btn ghost">Desmarcar todos</button>
+      </div>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="bottom-row">
+      <label class="dim label-inline">Formato:</label>
+      <select id="fmt-select">
+        <option value="mp3">MP3</option>
+        <option value="wav">WAV</option>
+      </select>
+
+      <label class="checkbox-inline">
+        <input type="checkbox" id="chk-subfolder" checked>
+        Criar pasta com nome da playlist
+      </label>
+
+      <div class="spacer"></div>
+
+      <button id="btn-download" class="btn primary" disabled>⬇ Baixar selecionados</button>
+    </div>
+
+    <div class="progress-bar-track">
+      <div id="progress-bar-fill" class="progress-bar-fill"></div>
+    </div>
+    <div class="prog-row">
+      <span id="progress-label" class="dim small"></span>
+      <span class="dim small italic">Use apenas conteúdos que você tem direito de baixar.</span>
+    </div>
+
+    <div id="result-row" class="result-row" style="display:none;">
+      <a id="download-link" class="btn primary" href="#">📦 Baixar arquivo .zip</a>
+    </div>
+
+    <div id="status-bar" class="status-bar">Pronto.</div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
